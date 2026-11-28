@@ -27,7 +27,7 @@ function Gift({ opened, onOpen }) {
 function Stars() {
   const stars = useMemo(() => Array.from({ length: 22 }, (_, i) => ({ id: i, t: Math.random() * 100, l: Math.random() * 100, s: 2 + Math.random() * 4, d: 2 + Math.random() * 4 })), []);
   return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0" aria-hidden="true">
       {stars.map((s) => <span key={s.id} className="twinkle absolute rounded-full bg-white" style={{ top: `${s.t}%`, left: `${s.l}%`, width: s.s, height: s.s, animationDuration: `${s.d}s` }} />)}
     </div>
   );
@@ -52,7 +52,7 @@ export default function Secret() {
       <Overlay open={stage === 'open'} onClose={() => setStage('closed')} className="bg-gradient-to-b from-[#2a1745] via-[#5a2a6e] to-[#a0467a] text-white">
         <div className="relative min-h-full">
           <Stars />
-          <HeartRain count={20} />
+          <HeartRain count={20} fixed />
           <div className="relative z-10 mx-auto flex max-w-md flex-col items-center px-6 py-12 lg:max-w-2xl text-center">
             <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.2 }} className="flex items-center gap-2 rounded-[2.5rem] bg-white/10 p-4">
               <div className={ring}><PhotoImg photo={photos.him} /></div>

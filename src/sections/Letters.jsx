@@ -12,7 +12,7 @@ function LetterModal({ letter, onClose }) {
     <Overlay open={!!letter} onClose={onClose} className="bg-[#6d3f5e]/70">
       {letter && (
         <div className="relative flex min-h-full items-start justify-center px-4 py-10" onClick={onClose}>
-          <HeartRain count={12} />
+          <HeartRain count={12} fixed />
           <div className="relative w-full max-w-sm lg:max-w-lg" onClick={(e) => e.stopPropagation()}>
             <div className="relative mx-auto h-36 w-60 rounded-xl shadow-puff" style={{ background: letter.color, perspective: 600 }}>
               <motion.div className="absolute inset-x-0 top-0 h-24 rounded-t-xl" style={{ originY: 0, background: 'rgba(255,255,255,.55)', clipPath: 'polygon(0 0,100% 0,50% 100%)' }} initial={{ rotateX: 0 }} animate={{ rotateX: 180 }} transition={{ duration: 0.7, delay: 0.25 }} />
@@ -21,7 +21,7 @@ function LetterModal({ letter, onClose }) {
             <motion.article className="relative -mt-20 rounded-3xl bg-[#fffdf7] p-6 shadow-puff" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 1, duration: 0.8 }}>
               <h3 className="mb-3 font-hand text-3xl font-bold text-rose">{letter.label}</h3>
               <p className="font-hand text-[1.55rem] leading-snug lg:text-[1.8rem]">{letter.text}</p>
-              <p className="mt-4 text-right font-hand text-2xl text-rose">Always yours 🧸</p>
+              <p className="mt-4 text-right font-hand text-2xl text-rose">Always yours, jaan 🧸</p>
               <button onClick={onClose} className="btn mt-4 w-full bg-rose text-white">Close letter</button>
             </motion.article>
           </div>

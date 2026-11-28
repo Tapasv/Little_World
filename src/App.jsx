@@ -53,7 +53,7 @@ export default function App() {
             <Reasons />
             <Care />
             <Secret />
-            <footer className="relative z-10 pb-6 text-center font-hand text-2xl text-berry/70">Made with all my love, just for you 🎀</footer>
+            <footer className="relative z-10 pb-6 text-center font-hand text-2xl text-berry/70">Made with all my love, just for you, jaan 🎀</footer>
             <Nav />
           </motion.div>
         )}

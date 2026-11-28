@@ -13,7 +13,7 @@ export default function FloatingBg() {
     [],
   );
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:strict]" aria-hidden="true">
+    <div className="floating-bg pointer-events-none fixed inset-0 z-0 overflow-hidden [contain:strict]" aria-hidden="true">
       {clouds.map((c) => (
         <span key={c.id} className="drift absolute opacity-80" style={{ top: `${c.top}%`, fontSize: c.size, animationDuration: `${c.dur}s`, animationDelay: `${c.delay}s` }}>☁️</span>
       ))}

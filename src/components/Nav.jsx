@@ -24,7 +24,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <nav aria-label="Sections" className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-2 py-1.5 shadow-puff" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
+    <nav aria-label="Sections" className="app-nav fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 gap-0.5 rounded-full bg-white/90 px-2 py-1.5 shadow-puff" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
       {items.map(({ id, icon: Icon, label }) => (
         <button
           key={id}

@@ -11,7 +11,7 @@ export default function Care() {
   const toggle = (i) => setDone((d) => (d.includes(i) ? d.filter((x) => x !== i) : [...d, i]));
   return (
     <section id="care" className="relative z-10 mx-auto max-w-2xl px-4 py-14 lg:max-w-5xl">
-      <SectionTitle emoji="🎀" title="A little care package for my baby" sub="Tap a note when you’ve done it. I’m proud of you each time." />
+      <SectionTitle emoji="🎀" title="A little care package for my baby" sub="Tap a note when you’ve done it. I’m proud of you each time, jaan." />
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-7">
         {notes.map((n, i) => (
           <Reveal key={n.t} delay={(i % 2) * 0.08}>

@@ -52,7 +52,7 @@ export default function Hug() {
           </AnimatePresence>
         </div>
         <button onClick={sendKiss} className="btn mt-5 bg-white text-berry">Send a forehead kiss 😘</button>
-        <p className="mt-3 min-h-[1.75rem] font-hand text-2xl text-rose">{kiss > 0 && 'Mwah! Forehead kiss delivered. 💞'}</p>
+        <p className="mt-3 min-h-[1.75rem] font-hand text-2xl text-rose">{kiss > 0 && 'Mwah! Forehead kiss delivered, jaan. 💞'}</p>
       </Reveal>
       </div>
       <HeartBurst burstKey={burst} />

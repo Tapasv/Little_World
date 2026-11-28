@@ -8,14 +8,15 @@ export default function Overlay({ open, onClose, className = '', children }) {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && onClose?.();
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('overlay-open');
     window.addEventListener('keydown', onKey);
-    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey); };
+    return () => { document.body.style.overflow = ''; document.body.classList.remove('overlay-open'); window.removeEventListener('keydown', onKey); };
   }, [open, onClose]);
   return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
-          className={`fixed inset-0 z-[80] overflow-y-auto ${className}`}
+          className={`fixed inset-0 z-[80] overflow-y-auto overscroll-contain ${className}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

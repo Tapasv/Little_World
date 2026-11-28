@@ -44,6 +44,9 @@ button { font-family: inherit; cursor: pointer; }
 /* Fixed gradient as its own layer (background-attachment: fixed causes scroll jank) */
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(170deg, #ffe3ee 0%, #f1e6ff 45%, #dcefff 100%); transform: translateZ(0); }
 
+/* While a popup is open, hide the page chrome behind it (prevents flicker-through on phones) */
+body.overlay-open .app-nav, body.overlay-open .floating-bg { visibility: hidden; }
+
 /* Compositor-only animations (transform/opacity) */
 .rise, .fall, .twinkle, .drift, .flutter { will-change: transform, opacity; }
 @keyframes swing { 0%,100% { transform: rotate(calc(var(--r, 0deg) - 2.5deg)); } 50% { transform: rotate(calc(var(--r, 0deg) + 2.5deg)); } }
