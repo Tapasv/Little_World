@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  color: #6d3f5e;
+  background: #f6e7fb;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ff7fa5; outline-offset: 3px; border-radius: 12px; }
+
+.puffy { background: rgba(255,255,255,.82); border-radius: 28px; box-shadow: 0 10px 30px -8px rgba(255,127,165,.35), inset 0 -4px 0 rgba(255,255,255,.7); }
+.btn { border-radius: 999px; padding: .85rem 1.4rem; font-weight: 700; transition: transform .15s; box-shadow: 0 8px 18px -6px rgba(255,127,165,.55); }
+.btn:active { transform: scale(.95); }
+.pad-bottom { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+
+@keyframes rise { 0% { transform: translateY(0) translateX(0); opacity: 0 } 15% { opacity: .75 } 100% { transform: translateY(-110vh) translateX(24px); opacity: 0 } }
+@keyframes fall { 0% { transform: translateY(-10vh) rotate(0); opacity: 0 } 10% { opacity: 1 } 100% { transform: translateY(110vh) rotate(40deg); opacity: .8 } }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.1) } }
+.rise { animation: rise linear infinite; }
+.fall { animation: fall linear infinite; }
+.twinkle { animation: twinkle ease-in-out infinite; }
+.backface { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .fall, .twinkle { animation: none; opacity: .5; }
+}
+
+@keyframes drift { 0% { transform: translateX(-30vw) } 100% { transform: translateX(130vw) } }
+@keyframes flutter { 0%,100% { transform: translate(0,0) rotate(-8deg) } 50% { transform: translate(24px,-30px) rotate(10deg) } }
+.drift { animation: drift linear infinite; }
+.flutter { animation: flutter ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .drift, .flutter { animation: none; } }
+
+/* Desktop: scale the whole rem-based UI up so it never looks tiny on big screens */
+@media (min-width: 1024px) { html { font-size: 17px; } }
+@media (min-width: 1280px) { html { font-size: 18px; } }
+@media (min-width: 1700px) { html { font-size: 20px; } }
+
+/* Fixed gradient as its own layer (background-attachment: fixed causes scroll jank) */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(170deg, #ffe3ee 0%, #f1e6ff 45%, #dcefff 100%); transform: translateZ(0); }
+
+/* Compositor-only animations (transform/opacity) */
+.rise, .fall, .twinkle, .drift, .flutter { will-change: transform, opacity; }
+@keyframes swing { 0%,100% { transform: rotate(calc(var(--r, 0deg) - 2.5deg)); } 50% { transform: rotate(calc(var(--r, 0deg) + 2.5deg)); } }
+.swing { animation: swing 6.5s ease-in-out infinite; transform-origin: 50% 0; will-change: transform; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.bob { animation: bob 3s ease-in-out infinite; will-change: transform; }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.beat { animation: beat 1.4s ease-in-out infinite; will-change: transform; }
+@keyframes pulse-soft { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+@keyframes wiggle { 0%,100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-4px); } }
+.wiggle { animation: wiggle 1.6s ease-in-out infinite; will-change: transform; }
+@keyframes hugpop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.hugpop { animation: hugpop 0.8s ease-in-out 2; }
+@keyframes burst {
+  from { transform: translate(-50%, -50%) translate(0, 0) scale(0); opacity: 1; }
+  to { transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1) rotate(var(--r)); opacity: 0; }
+}
+.burst { animation: burst 1.7s cubic-bezier(.2,.7,.3,1) forwards; will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .swing { animation: none; transform: rotate(var(--r, 0deg)); }
+  .bob, .beat, .pulse-soft, .wiggle, .hugpop { animation: none; }
+  .burst { display: none; }
+}
